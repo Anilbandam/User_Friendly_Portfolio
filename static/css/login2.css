@@ -1,0 +1,467 @@
+
+/* =========================
+   GLOBAL STYLES
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+    background: linear-gradient(135deg, #0f172a, #1e1b4b, #312e81);
+    color: #fff;
+}
+
+/* =========================
+   ANIMATED BACKGROUND
+========================= */
+
+.background {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.circle {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(2px);
+    opacity: 0.35;
+    animation: float 10s infinite ease-in-out alternate;
+}
+
+.circle1 {
+    width: 300px;
+    height: 300px;
+    background: #818cf8;
+    top: -100px;
+    left: -80px;
+}
+
+.circle2 {
+    width: 250px;
+    height: 250px;
+    background: #c084fc;
+    bottom: -80px;
+    right: -50px;
+    animation-delay: 2s;
+}
+
+.circle3 {
+    width: 150px;
+    height: 150px;
+    background: #38bdf8;
+    top: 45%;
+    left: 10%;
+    animation-delay: 4s;
+}
+
+.circle4 {
+    width: 180px;
+    height: 180px;
+    background: #a78bfa;
+    top: 10%;
+    right: 12%;
+    animation-delay: 1s;
+}
+
+@keyframes float {
+    from {
+        transform: translate(0, 0) scale(1);
+    }
+    to {
+        transform: translate(40px, 50px) scale(1.2);
+    }
+}
+
+/* =========================
+   LOGIN PAGE
+========================= */
+
+.login-page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 35px 15px;
+    position: relative;
+    z-index: 1;
+}
+
+/* =========================
+   LOGIN CARD
+========================= */
+
+.login-card {
+    width: 100%;
+    max-width: 440px;
+    padding: 40px 38px;
+    border-radius: 22px;
+
+    background: rgba(255, 255, 255, 0.96);
+    color: #1e293b;
+
+    border: 1px solid rgba(255, 255, 255, 0.5);
+
+    box-shadow:
+        0 25px 70px rgba(0, 0, 0, 0.35),
+        0 0 30px rgba(129, 140, 248, 0.15);
+
+    animation: cardAppear 0.8s ease;
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.login-card:hover {
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.4);
+}
+
+@keyframes cardAppear {
+    from {
+        opacity: 0;
+        transform: translateY(40px) scale(0.96);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* =========================
+   BRAND
+========================= */
+
+.brand {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 13px;
+    margin-bottom: 35px;
+}
+
+.brand-logo {
+    width: 52px;
+    height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: linear-gradient(135deg, #6366f1, #9333ea);
+    color: white;
+
+    border-radius: 15px;
+    font-size: 21px;
+    font-weight: 800;
+
+    box-shadow: 0 7px 18px rgba(99, 102, 241, 0.35);
+    transition: transform 0.4s;
+}
+
+.brand-logo:hover {
+    transform: rotate(-10deg) scale(1.1);
+}
+
+.brand h2 {
+    font-size: 22px;
+    color: #1e293b;
+    font-weight: 750;
+}
+
+.brand span {
+    display: block;
+    font-size: 11px;
+    color: #94a3b8;
+    margin-top: 3px;
+    letter-spacing: 1px;
+}
+
+/* =========================
+   HEADING
+========================= */
+
+.heading {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.welcome-icon {
+    width: 42px;
+    height: 42px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto 13px;
+
+    border-radius: 50%;
+    color: #6366f1;
+    background: #eef2ff;
+    font-size: 24px;
+
+    animation: sparkle 2s infinite ease-in-out;
+}
+
+@keyframes sparkle {
+    50% {
+        transform: rotate(20deg) scale(1.15);
+    }
+}
+
+.heading h1 {
+    font-size: 29px;
+    font-weight: 750;
+    color: #172554;
+    margin-bottom: 9px;
+}
+
+.heading p {
+    color: #64748b;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* =========================
+   FORM
+========================= */
+
+.form-group {
+    margin-bottom: 22px;
+}
+
+.form-group label {
+    display: block;
+    color: #334155;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 9px;
+}
+
+.input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 10px;
+    background: #f8fafc;
+    transition: all 0.3s ease;
+}
+
+.input-wrapper.focused {
+    border-color: #6366f1;
+    background: #fff;
+    box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.12);
+}
+
+.input-wrapper input {
+    width: 100%;
+    min-width: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    padding: 14px 15px;
+    font-size: 14px;
+    color: #1e293b;
+    border-radius: 10px;
+}
+
+.input-wrapper input::placeholder {
+    color: #a1a1aa;
+}
+
+/* Password toggle */
+
+.toggle-password {
+    border: none;
+    background: transparent;
+    color: #64748b;
+    font-size: 19px;
+    padding: 0 14px;
+    cursor: pointer;
+    transition: color 0.3s;
+}
+
+.toggle-password:hover {
+    color: #6366f1;
+}
+
+/* =========================
+   ERRORS
+========================= */
+
+.error {
+    display: block;
+    color: #dc2626;
+    font-size: 12px;
+    margin-top: 7px;
+}
+
+.error-box {
+    background: #fef2f2;
+    color: #dc2626;
+    padding: 12px;
+    border-radius: 9px;
+    font-size: 13px;
+    margin-bottom: 20px;
+    border-left: 4px solid #ef4444;
+}
+
+.success-message {
+    padding: 12px;
+    background: #ecfdf5;
+    border: 1px solid #a7f3d0;
+    color: #047857;
+    border-radius: 9px;
+    font-size: 13px;
+    margin-bottom: 20px;
+    animation: cardAppear 0.5s ease;
+}
+
+/* =========================
+   LOGIN BUTTON
+========================= */
+
+.login-button {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 11px;
+
+    background: linear-gradient(135deg, #6366f1, #9333ea);
+    color: white;
+
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    box-shadow: 0 8px 20px rgba(99, 102, 241, 0.3);
+    transition: all 0.3s ease;
+}
+
+.login-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 25px rgba(99, 102, 241, 0.4);
+}
+
+.login-button .arrow {
+    font-size: 20px;
+    transition: transform 0.3s;
+}
+
+.login-button:hover .arrow {
+    transform: translateX(6px);
+}
+
+.login-button:active {
+    transform: scale(0.98);
+}
+
+.login-button.loading {
+    opacity: 0.8;
+    cursor: wait;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+.footer-text {
+    text-align: center;
+    margin-top: 25px;
+    color: #64748b;
+    font-size: 13px;
+}
+
+.footer-text a {
+    text-decoration: none;
+    color: #6366f1;
+    font-weight: 750;
+    transition: color 0.3s;
+}
+
+.footer-text a:hover {
+    color: #9333ea;
+    text-decoration: underline;
+}
+
+.divider {
+    height: 1px;
+    background: #e2e8f0;
+    margin: 23px 0;
+}
+
+.back-home {
+    display: block;
+    text-align: center;
+    text-decoration: none;
+    color: #64748b;
+    font-size: 13px;
+    transition: all 0.3s;
+}
+
+.back-home:hover {
+    color: #6366f1;
+    transform: translateX(-3px);
+}
+
+.back-home span {
+    margin-right: 5px;
+}
+
+.bottom-text {
+    text-align: center;
+    color: #94a3b8;
+    font-size: 10px;
+    margin-top: 25px;
+    letter-spacing: 0.4px;
+}
+
+/* =========================
+   RESPONSIVE DESIGN
+========================= */
+
+@media (max-width: 480px) {
+
+    .login-card {
+        padding: 30px 22px;
+        border-radius: 17px;
+    }
+
+    .heading h1 {
+        font-size: 25px;
+    }
+
+    .brand h2 {
+        font-size: 20px;
+    }
+
+    .circle1 {
+        width: 180px;
+        height: 180px;
+    }
+
+    .circle2 {
+        width: 160px;
+        height: 160px;
+    }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}

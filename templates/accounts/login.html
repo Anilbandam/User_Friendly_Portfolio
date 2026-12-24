@@ -1,0 +1,160 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login | My Portfolio</title>
+
+    <link rel="stylesheet" href="{% static 'css/login2.css' %}">
+</head>
+
+<body>
+
+    <!-- Animated Background -->
+    <div class="background">
+        <span class="circle circle1"></span>
+        <span class="circle circle2"></span>
+        <span class="circle circle3"></span>
+        <span class="circle circle4"></span>
+    </div>
+
+    <div class="login-page">
+
+        <div class="login-card">
+
+            <!-- Brand -->
+            <div class="brand">
+                <div class="brand-logo">AP</div>
+                <div>
+                    <h2>My Portfolio</h2>
+                    <span>Professional Dashboard</span>
+                </div>
+            </div>
+
+            <!-- Heading -->
+            <div class="heading">
+                <div class="welcome-icon">✦</div>
+                <h1>Welcome Back!</h1>
+                <p>Enter your credentials to access your account.</p>
+            </div>
+
+            <!-- Django Messages -->
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="success-message">
+                        <span>✓</span> {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+
+            <!-- Login Form -->
+            <form method="POST" id="loginForm">
+                {% csrf_token %}
+
+                {% if form.non_field_errors %}
+                    <div class="error-box">
+                        {{ form.non_field_errors }}
+                    </div>
+                {% endif %}
+
+                {% for field in form %}
+
+                    <div class="form-group">
+
+                        <label for="{{ field.id_for_label }}">
+                            {{ field.label }}
+                        </label>
+
+                        <div class="input-wrapper">
+                            {{ field }}
+
+                            {% if field.name == "password" %}
+                                <button type="button"
+                                        class="toggle-password"
+                                        aria-label="Show password"
+                                        onclick="togglePassword(this)">
+                                    ◉
+                                </button>
+                            {% endif %}
+                        </div>
+
+                        {% for error in field.errors %}
+                            <small class="error">{{ error }}</small>
+                        {% endfor %}
+
+                    </div>
+
+                {% endfor %}
+
+                <button type="submit" class="login-button" id="loginBtn">
+                    <span>Sign In</span>
+                    <span class="arrow">→</span>
+                </button>
+
+            </form>
+
+            <!-- Register -->
+            <p class="footer-text">
+                Don't have an account?
+                <a href="{% url 'register' %}">Create Account</a>
+            </p>
+
+            <div class="divider"></div>
+
+            <a href="/" class="back-home">
+                <span>←</span> Back to Home
+            </a>
+
+            <div class="bottom-text">
+                © 2026 My Portfolio. All rights reserved.
+            </div>
+
+        </div>
+
+    </div>
+
+    <script>
+        // Password visibility
+        function togglePassword(button) {
+            const wrapper = button.closest(".input-wrapper");
+            const password = wrapper.querySelector("input");
+
+            if (password.type === "password") {
+                password.type = "text";
+                button.innerHTML = "◎";
+                button.setAttribute("aria-label", "Hide password");
+            } else {
+                password.type = "password";
+                button.innerHTML = "◉";
+                button.setAttribute("aria-label", "Show password");
+            }
+        }
+
+        // Button interaction
+        const loginForm = document.getElementById("loginForm");
+        const loginBtn = document.getElementById("loginBtn");
+
+        loginForm.addEventListener("submit", function () {
+            if (loginForm.checkValidity()) {
+                loginBtn.classList.add("loading");
+                loginBtn.querySelector("span:first-child").textContent = "Signing in...";
+            }
+        });
+
+        // Input animation
+        document.querySelectorAll(".form-group input").forEach(input => {
+            input.addEventListener("focus", function () {
+                this.closest(".input-wrapper").classList.add("focused");
+            });
+
+            input.addEventListener("blur", function () {
+                this.closest(".input-wrapper").classList.remove("focused");
+            });
+        });
+    </script>
+
+</body>
+</html>

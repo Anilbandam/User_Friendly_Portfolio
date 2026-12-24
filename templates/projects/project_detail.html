@@ -1,0 +1,122 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{{ project.title }} | AP Portfolio</title>
+
+    <link rel="stylesheet" href="{% static 'css/projects.css' %}">
+</head>
+
+<body>
+
+<header class="topbar">
+
+    <a href="{% url 'dashboard' %}" class="brand">
+        AP <span>Portfolio</span>
+    </a>
+
+    <nav>
+        <a href="{% url 'dashboard' %}">Dashboard</a>
+        <a href="{% url 'project_list' %}">My Projects</a>
+    </nav>
+
+</header>
+
+
+<main class="form-container">
+
+    <a href="{% url 'project_list' %}" class="back-link">
+        ← Back to Projects
+    </a>
+
+
+    <section class="detail-card">
+
+        {% if project.project_image %}
+
+            <img
+                src="{{ project.project_image.url }}"
+                alt="{{ project.title }}"
+                class="detail-image"
+            >
+
+        {% else %}
+
+            <div class="detail-placeholder">
+                💻
+            </div>
+
+        {% endif %}
+
+
+        <span class="eyebrow">PROJECT DETAILS</span>
+
+        <h1>{{ project.title }}</h1>
+
+        <div class="detail-information">
+
+            <h3>Description</h3>
+
+            <p>{{ project.description|linebreaksbr }}</p>
+
+            <h3>Technologies Used</h3>
+
+            <p>{{ project.technologies }}</p>
+
+            <h3>Created On</h3>
+
+            <p>{{ project.created_at|date:"d M Y" }}</p>
+
+            {% if project.github_url %}
+
+                <h3>GitHub Repository</h3>
+
+                <a href="{{ project.github_url }}"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    View GitHub Project ↗
+                </a>
+
+            {% endif %}
+
+
+            {% if project.live_url %}
+
+                <h3>Live Project</h3>
+
+                <a href="{{ project.live_url }}"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    Visit Live Website ↗
+                </a>
+
+            {% endif %}
+
+        </div>
+
+
+        <div class="detail-actions">
+
+            <a href="{% url 'project_edit' project.pk %}"
+               class="primary-btn">
+                Edit Project
+            </a>
+
+            <a href="{% url 'project_delete' project.pk %}"
+               class="danger-btn">
+                Delete Project
+            </a>
+
+        </div>
+
+    </section>
+
+</main>
+
+</body>
+</html>

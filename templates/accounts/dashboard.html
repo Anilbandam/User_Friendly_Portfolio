@@ -1,0 +1,759 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Developer Portfolio</title>
+
+    <link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+
+<header class="navbar">
+
+    <a href="{% url 'dashboard' %}" class="brand">
+        AP<span>.</span>
+    </a>
+
+    <nav class="nav-links">
+
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#certificates">Certificates</a>
+        <a href="#education">Education</a>
+        <a href="#experience">Experience</a>
+        <a href="#contact">Contact</a>
+
+        <a href="#upload-resume" class="resume-nav-link">
+            📄 Upload Resume
+        </a>
+
+        <a href="#edit-profile" class="edit-nav-link">
+            ✏️ Edit Profile
+        </a>
+
+    </nav>
+
+    <div class="nav-right">
+
+        <span class="welcome-user">
+            {{ request.user.username }}
+        </span>
+
+        <form method="POST" action="{% url 'logout' %}">
+            {% csrf_token %}
+            <button type="submit" class="logout-btn">
+                Logout
+            </button>
+        </form>
+
+    </div>
+
+</header>
+
+
+<!-- ================= MESSAGES ================= -->
+
+{% if messages %}
+
+    <div class="messages-container">
+
+        {% for message in messages %}
+
+            <div class="message {{ message.tags }}">
+                {{ message }}
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+{% endif %}
+
+
+<!-- ================= HERO SECTION ================= -->
+
+<section class="hero" id="home">
+
+    <div class="hero-content">
+
+        <span class="hero-tag">
+            WELCOME TO MY PORTFOLIO
+        </span>
+
+        <h1>
+            Hello, I'm
+            <span>
+                {{ request.user.first_name|default:request.user.username }}
+            </span>
+        </h1>
+
+        <h2>
+            {{ profile.headline|default:"Python Full Stack Developer" }}
+        </h2>
+
+        <p>
+            {{ profile.about|default:"I'm a passionate developer interested in Python, Full Stack Development, Artificial Intelligence and building useful applications." }}
+        </p>
+
+        <div class="hero-buttons">
+
+            <a href="#projects" class="btn-primary">
+                Explore My Work →
+            </a>
+
+            {% if profile.resume %}
+
+                <a href="{{ profile.resume.url }}"
+                   target="_blank"
+                   class="btn-outline">
+                    View Resume
+                </a>
+
+            {% else %}
+
+                <a href="#upload-resume" class="btn-outline">
+                    Upload Resume
+                </a>
+
+            {% endif %}
+
+        </div>
+
+        <div class="social-links">
+
+            {% if profile.github_url %}
+                <a href="{{ profile.github_url }}" target="_blank">
+                    GitHub ↗
+                </a>
+            {% endif %}
+
+            {% if profile.linkedin_url %}
+                <a href="{{ profile.linkedin_url }}" target="_blank">
+                    LinkedIn ↗
+                </a>
+            {% endif %}
+
+        </div>
+
+    </div>
+
+
+    <div class="hero-image">
+
+        {% if profile.profile_image %}
+
+            <img src="{{ profile.profile_image.url }}"
+                 alt="My Profile Photo">
+
+        {% else %}
+
+            <div class="avatar-placeholder">
+                {{ request.user.first_name|default:request.user.username|first|upper }}
+            </div>
+
+        {% endif %}
+
+        <div class="floating-badge">
+            💻 Developer
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= STATS ================= -->
+
+<section class="stats-section">
+
+    <div class="stat-card">
+        <h2>{{ project_count }}</h2>
+        <p>Projects</p>
+    </div>
+
+    <div class="stat-card">
+        <h2>{{ certificate_count }}</h2>
+        <p>Certificates</p>
+    </div>
+
+    <div class="stat-card">
+        <h2>∞</h2>
+        <p>Learning</p>
+    </div>
+
+</section>
+
+
+<!-- ================= ABOUT SECTION ================= -->
+
+<section class="section" id="about">
+
+    <div class="section-heading">
+
+        <span>GET TO KNOW ME</span>
+
+        <h2>About Me</h2>
+
+    </div>
+
+    <div class="about-card">
+
+        <h3>Who Am I?</h3>
+
+        <p>
+            {{ profile.about|default:"I am an enthusiastic computer science graduate with an interest in Python development, web technologies and AI/ML. I enjoy learning new technologies and developing practical projects." }}
+        </p>
+
+        <p>
+            My goal is to build efficient applications,
+            improve my development skills and grow as a software developer.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- ================= SKILLS SECTION ================= -->
+
+<section class="section alternate" id="skills">
+
+    <div class="section-heading">
+
+        <span>MY TECHNICAL EXPERTISE</span>
+
+        <h2>Technical Skills</h2>
+
+    </div>
+
+    <div class="skills-grid">
+
+        {% for skill in skills %}
+
+            <div class="skill-card">
+                <span>✦</span>
+                {{ skill }}
+            </div>
+
+        {% empty %}
+
+            <div class="skill-card">Python</div>
+            <div class="skill-card">Django</div>
+            <div class="skill-card">MySQL</div>
+            <div class="skill-card">HTML</div>
+            <div class="skill-card">CSS</div>
+            <div class="skill-card">JavaScript</div>
+            <div class="skill-card">Machine Learning</div>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+
+<!-- ================= PROJECTS SECTION ================= -->
+
+<section class="section" id="projects">
+
+    <div class="section-heading">
+
+        <span>WHAT I HAVE BUILT</span>
+
+        <h2>My Projects</h2>
+
+    </div>
+
+    <div class="content-grid">
+
+        {% for project in projects %}
+
+            <div class="content-card">
+
+                {% if project.project_image %}
+
+                    <img src="{{ project.project_image.url }}"
+                         class="content-image"
+                         alt="{{ project.title }}">
+
+                {% else %}
+
+                    <div class="content-placeholder">
+                        💻
+                    </div>
+
+                {% endif %}
+
+                <div class="content-body">
+
+                    <h3>{{ project.title }}</h3>
+
+                    <p>
+                        {{ project.description|truncatewords:20 }}
+                    </p>
+
+                    <span class="technology-tag">
+                        {{ project.technologies }}
+                    </span>
+
+                    <a href="{% url 'project_detail' project.pk %}"
+                       class="card-link">
+                        View Project →
+                    </a>
+
+                </div>
+
+            </div>
+
+        {% empty %}
+
+            <div class="empty-card">
+
+                <h3>No projects added yet</h3>
+
+                <p>
+                    Start showcasing your development work.
+                </p>
+
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+    <div class="section-button">
+
+        <a href="{% url 'project_list' %}" class="btn-primary">
+            Manage All Projects →
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- ================= CERTIFICATES SECTION ================= -->
+
+<section class="section alternate" id="certificates">
+
+    <div class="section-heading">
+
+        <span>MY ACHIEVEMENTS</span>
+
+        <h2>Certificates</h2>
+
+    </div>
+
+    <div class="content-grid">
+
+        {% for certificate in certificates %}
+
+            <div class="achievement-card">
+
+                <div class="achievement-icon">
+                    🏆
+                </div>
+
+                <h3>{{ certificate.title }}</h3>
+
+                <p>
+                    {{ certificate.issuer }}
+                </p>
+
+                <small>
+                    {{ certificate.issue_date|date:"d M Y" }}
+                </small>
+
+                <a href="{% url 'certificate_detail' certificate.pk %}"
+                   class="card-link">
+                    View Certificate →
+                </a>
+
+            </div>
+
+        {% empty %}
+
+            <div class="empty-card">
+
+                <h3>No certificates uploaded yet</h3>
+
+                <p>
+                    Add your internship and training achievements.
+                </p>
+
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+    <div class="section-button">
+
+        <a href="{% url 'certificate_list' %}" class="btn-primary">
+            Manage Certificates →
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- ================= EDUCATION SECTION ================= -->
+
+<section class="section" id="education">
+
+    <div class="section-heading">
+
+        <span>MY ACADEMIC BACKGROUND</span>
+
+        <h2>Education</h2>
+
+    </div>
+
+    <div class="timeline-card">
+
+        <div class="timeline-dot"></div>
+
+        <h3>Bachelor of Technology</h3>
+
+        <h4>Computer Science and Engineering</h4>
+
+        <p>
+            {{ profile.education|default:"Add your college, graduation year and academic details using Edit My Profile." }}
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- ================= EXPERIENCE SECTION ================= -->
+
+<section class="section alternate" id="experience">
+
+    <div class="section-heading">
+
+        <span>MY PROFESSIONAL JOURNEY</span>
+
+        <h2>Experience</h2>
+
+    </div>
+
+    <div class="timeline-card">
+
+        <div class="timeline-dot"></div>
+
+        <h3>Internships & Training</h3>
+
+        <p>
+            {{ profile.experience|default:"Add your internship details, training programs and professional experience using Edit My Profile." }}
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- ================= CONTACT SECTION ================= -->
+
+<section class="section" id="contact">
+
+    <div class="section-heading">
+
+        <span>LET'S CONNECT</span>
+
+        <h2>Contact Me</h2>
+
+    </div>
+
+    <div class="contact-card">
+
+        <p>
+            Email: {{ request.user.email }}
+        </p>
+
+        {% if profile.phone %}
+
+            <p>
+                Phone: {{ profile.phone }}
+            </p>
+
+        {% endif %}
+
+        {% if profile.linkedin_url %}
+
+            <p>
+                <a href="{{ profile.linkedin_url }}" target="_blank">
+                    LinkedIn Profile ↗
+                </a>
+            </p>
+
+        {% endif %}
+
+        {% if profile.github_url %}
+
+            <p>
+                <a href="{{ profile.github_url }}" target="_blank">
+                    GitHub Profile ↗
+                </a>
+            </p>
+
+        {% endif %}
+
+    </div>
+
+</section>
+
+
+<!-- ================= RESUME UPLOAD SECTION ================= -->
+
+<section class="section resume-section" id="upload-resume">
+
+    <div class="section-heading">
+
+        <span>SMART RESUME BUILDER</span>
+
+        <h2>Build Your Profile With Your Resume</h2>
+
+        <p>
+            Upload your resume and let our system extract
+            your professional details automatically.
+        </p>
+
+    </div>
+
+    <div class="resume-upload-card">
+
+        <div class="resume-icon">
+            📄
+        </div>
+
+        <h3>Upload Your Resume</h3>
+
+        <p>
+            Upload your existing resume to automatically
+            fill your profile details.
+        </p>
+
+        <div class="resume-features">
+
+            <div>✓ Personal Details</div>
+            <div>✓ Technical Skills</div>
+            <div>✓ Education Details</div>
+            <div>✓ Work Experience</div>
+            <div>✓ LinkedIn & GitHub</div>
+
+        </div>
+
+        <form method="POST"
+              action="{% url 'resume_upload' %}"
+              enctype="multipart/form-data">
+
+            {% csrf_token %}
+
+            <label for="resume-file" class="resume-file-label">
+
+                <span class="upload-symbol">⬆</span>
+
+                <strong>Choose Your Resume</strong>
+
+                <small>
+                    PDF, DOCX or TXT (Maximum 5 MB)
+                </small>
+
+                <input
+                    type="file"
+                    name="resume"
+                    id="resume-file"
+                    accept=".pdf,.docx,.txt"
+                    required
+                >
+
+            </label>
+
+            <p id="resume-file-name" class="selected-file">
+                No file selected
+            </p>
+
+            <button type="submit" class="resume-upload-btn">
+                Upload & Auto-Fill Profile →
+            </button>
+
+        </form>
+
+        {% if profile.resume %}
+
+            <div class="current-resume">
+
+                <span>
+                    ✓ Resume uploaded
+                </span>
+
+                <a href="{{ profile.resume.url }}" target="_blank">
+                    View Current Resume ↗
+                </a>
+
+            </div>
+
+        {% endif %}
+
+        <div class="resume-note">
+
+            <strong>Note:</strong>
+
+            After uploading, review the extracted details
+            in the Edit Profile section before saving changes.
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= EDIT PROFILE SECTION ================= -->
+
+<section class="section alternate" id="edit-profile">
+
+    <div class="section-heading">
+
+        <span>PERSONALIZE YOUR PORTFOLIO</span>
+
+        <h2>Edit My Profile</h2>
+
+        <p>
+            Update your personal information and professional details.
+        </p>
+
+    </div>
+
+    <div class="edit-profile-card">
+
+        <form method="POST"
+              enctype="multipart/form-data">
+
+            {% csrf_token %}
+
+            {% for field in form %}
+
+                <div class="form-group">
+
+                    <label for="{{ field.id_for_label }}">
+                        {{ field.label }}
+                    </label>
+
+                    {{ field }}
+
+                    {% for error in field.errors %}
+
+                        <small class="error">
+                            {{ error }}
+                        </small>
+
+                    {% endfor %}
+
+                </div>
+
+            {% endfor %}
+
+            <button type="submit" class="btn-primary">
+                Save Profile Changes →
+            </button>
+
+        </form>
+
+    </div>
+
+</section>
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer class="footer">
+
+    <h3>AP Portfolio</h3>
+
+    <p>
+        Designed & Developed with Django.
+    </p>
+
+    <p>
+        © 2026 My Developer Portfolio
+    </p>
+
+</footer>
+
+
+<!-- ================= JAVASCRIPT ================= -->
+
+<script>
+
+    // Resume file name preview
+
+    const resumeInput = document.getElementById("resume-file");
+
+    const fileName = document.getElementById("resume-file-name");
+
+    if (resumeInput && fileName) {
+
+        resumeInput.addEventListener("change", function () {
+
+            if (this.files.length > 0) {
+
+                fileName.textContent =
+                    "Selected: " + this.files[0].name;
+
+            } else {
+
+                fileName.textContent = "No file selected";
+
+            }
+
+        });
+
+    }
+
+
+    // Mobile navigation
+
+    const navbar = document.querySelector(".navbar");
+
+    const navLinks = document.querySelectorAll(".nav-links a");
+
+    navLinks.forEach(function(link) {
+
+        link.addEventListener("click", function() {
+
+            document.querySelectorAll(".nav-links a")
+                .forEach(item => item.classList.remove("active"));
+
+            this.classList.add("active");
+
+        });
+
+    });
+
+</script>
+
+</body>
+
+</html>

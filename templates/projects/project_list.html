@@ -1,0 +1,169 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Projects | AP Portfolio</title>
+
+    <link rel="stylesheet" href="{% static 'css/projects.css' %}">
+</head>
+
+<body>
+
+<header class="topbar">
+
+    <a href="{% url 'dashboard' %}" class="brand">
+        AP <span>Portfolio</span>
+    </a>
+
+    <nav>
+        <a href="{% url 'dashboard' %}">Dashboard</a>
+        <a href="{% url 'certificate_list' %}">Certificates</a>
+        <a href="{% url 'project_list' %}" class="active">Projects</a>
+
+        <form method="POST" action="{% url 'logout' %}">
+            {% csrf_token %}
+            <button type="submit" class="logout-btn">
+                Logout
+            </button>
+        </form>
+    </nav>
+
+</header>
+
+
+<main class="container">
+
+    <section class="page-heading">
+
+        <div>
+            <span class="eyebrow">MY WORK & ACHIEVEMENTS</span>
+
+            <h1>My Projects</h1>
+
+            <p>
+                Showcase your development skills and technical projects.
+            </p>
+        </div>
+
+        <a href="{% url 'project_upload' %}" class="primary-btn">
+            + Add New Project
+        </a>
+
+    </section>
+
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="success-message">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+
+
+    <section class="project-summary">
+
+        <div>
+            <span>Total Projects</span>
+            <h2>{{ projects|length }}</h2>
+        </div>
+
+        <div class="summary-icon">💻</div>
+
+    </section>
+
+
+    {% if projects %}
+
+        <section class="project-grid">
+
+            {% for project in projects %}
+
+                <article class="project-card">
+
+                    {% if project.project_image %}
+
+                        <img
+                            src="{{ project.project_image.url }}"
+                            alt="{{ project.title }}"
+                            class="project-image"
+                        >
+
+                    {% else %}
+
+                        <div class="project-placeholder">
+                            💻
+                        </div>
+
+                    {% endif %}
+
+
+                    <div class="project-content">
+
+                        <h2>{{ project.title }}</h2>
+
+                        <p class="project-description">
+                            {{ project.description|truncatewords:25 }}
+                        </p>
+
+                        <div class="technology">
+                            {{ project.technologies }}
+                        </div>
+
+
+                        <div class="project-actions">
+
+                            <a href="{% url 'project_detail' project.pk %}"
+                               class="view-btn">
+                                View
+                            </a>
+
+                            <a href="{% url 'project_edit' project.pk %}"
+                               class="edit-btn">
+                                Edit
+                            </a>
+
+                            <a href="{% url 'project_delete' project.pk %}"
+                               class="delete-btn">
+                                Delete
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+            {% endfor %}
+
+        </section>
+
+    {% else %}
+
+        <section class="empty-state">
+
+            <div class="empty-icon">🚀</div>
+
+            <h2>No Projects Added Yet</h2>
+
+            <p>
+                Start showcasing your skills by adding your first project.
+            </p>
+
+            <a href="{% url 'project_upload' %}" class="primary-btn">
+                Add Your First Project
+            </a>
+
+        </section>
+
+    {% endif %}
+
+</main>
+
+</body>
+</html>

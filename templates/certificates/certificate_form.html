@@ -1,0 +1,83 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ page_title }} | Portfolio</title>
+    <link rel="stylesheet" href="{% static 'css/certificate.css' %}">
+</head>
+<body>
+
+<header class="topbar">
+    <a href="{% url 'dashboard' %}" class="brand">AP <span>Portfolio</span></a>
+    <nav>
+        <a href="{% url 'dashboard' %}">Dashboard</a>
+        <a href="{% url 'certificate_list' %}">My Certificates</a>
+    </nav>
+</header>
+
+<main class="form-container">
+
+    <a href="{% url 'certificate_list' %}" class="back-link">
+        ← Back to Certificates
+    </a>
+
+    <section class="form-card">
+
+        <div class="form-heading">
+            <div class="large-icon">🏆</div>
+            <h1>{{ page_title }}</h1>
+            <p>Add your internship, training and course certificates.</p>
+        </div>
+
+        <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            {% if form.non_field_errors %}
+                <div class="error-box">{{ form.non_field_errors }}</div>
+            {% endif %}
+
+            {% for field in form %}
+
+                <div class="form-group">
+
+                    <label for="{{ field.id_for_label }}">
+                        {{ field.label }}
+                    </label>
+
+                    {{ field }}
+
+                    {% if field.name == 'certificate_file' %}
+                        <small class="help-text">
+                            Allowed formats: PDF, JPG, JPEG, PNG. Maximum 10 MB.
+                        </small>
+
+                        {% if field.value %}
+                            <small class="help-text">
+                                Current file: {{ field.value }}
+                            </small>
+                        {% endif %}
+                    {% endif %}
+
+                    {% for error in field.errors %}
+                        <small class="error">{{ error }}</small>
+                    {% endfor %}
+
+                </div>
+
+            {% endfor %}
+
+            <button type="submit" class="primary-btn full-btn">
+                {{ button_text }} →
+            </button>
+
+        </form>
+
+    </section>
+
+</main>
+
+</body>
+</html>

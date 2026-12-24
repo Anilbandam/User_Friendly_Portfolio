@@ -1,0 +1,114 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ certificate.title }} | Portfolio</title>
+    <link rel="stylesheet" href="{% static 'css/certificate.css' %}">
+</head>
+<body>
+
+<header class="topbar">
+    <a href="{% url 'dashboard' %}" class="brand">AP <span>Portfolio</span></a>
+    <nav>
+        <a href="{% url 'dashboard' %}">Dashboard</a>
+        <a href="{% url 'certificate_list' %}">My Certificates</a>
+    </nav>
+</header>
+
+<main class="form-container">
+
+    <a href="{% url 'certificate_list' %}" class="back-link">
+        ← Back to Certificates
+    </a>
+
+    <section class="detail-card">
+
+        <div class="large-icon">📜</div>
+
+        <h1>{{ certificate.title }}</h1>
+
+        <p class="issuer">{{ certificate.issuer }}</p>
+
+        <div class="detail-information">
+
+            <p>
+                <strong>Issue Date:</strong>
+                {{ certificate.issue_date|date:"d M Y" }}
+            </p>
+
+            {% if certificate.certificate_id %}
+                <p>
+                    <strong>Certificate ID:</strong>
+                    {{ certificate.certificate_id }}
+                </p>
+            {% endif %}
+
+            {% if certificate.description %}
+                <p>
+                    <strong>Description:</strong>
+                    {{ certificate.description|linebreaksbr }}
+                </p>
+            {% endif %}
+
+            {% if certificate.credential_url %}
+                <p>
+                    <strong>Verification:</strong>
+                    <a href="{{ certificate.credential_url }}"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        Verify Certificate
+                    </a>
+                </p>
+            {% endif %}
+
+        </div>
+
+        <div class="file-preview">
+
+            <h3>Uploaded Certificate</h3>
+
+            {% if certificate.certificate_file.url|lower|slice:"-4:" == ".pdf" %}
+
+                <iframe
+                    src="{{ certificate.certificate_file.url }}"
+                    title="Certificate PDF">
+                </iframe>
+
+            {% else %}
+
+                <img
+                    src="{{ certificate.certificate_file.url }}"
+                    alt="Uploaded certificate">
+
+            {% endif %}
+
+            <a href="{{ certificate.certificate_file.url }}"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="primary-btn">
+                Open / Download Certificate
+            </a>
+
+        </div>
+
+        <div class="detail-actions">
+            <a href="{% url 'certificate_edit' certificate.pk %}"
+               class="primary-btn">
+                Edit Certificate
+            </a>
+
+            <a href="{% url 'certificate_delete' certificate.pk %}"
+               class="danger-btn">
+                Delete Certificate
+            </a>
+        </div>
+
+    </section>
+
+</main>
+
+</body>
+</html>

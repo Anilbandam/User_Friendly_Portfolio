@@ -1,0 +1,111 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{{ page_title }} | AP Portfolio</title>
+
+    <link rel="stylesheet" href="{% static 'css/projects.css' %}">
+</head>
+
+<body>
+
+<header class="topbar">
+
+    <a href="{% url 'dashboard' %}" class="brand">
+        AP <span>Portfolio</span>
+    </a>
+
+    <nav>
+        <a href="{% url 'dashboard' %}">Dashboard</a>
+        <a href="{% url 'project_list' %}">My Projects</a>
+    </nav>
+
+</header>
+
+
+<main class="form-container">
+
+    <a href="{% url 'project_list' %}" class="back-link">
+        ← Back to Projects
+    </a>
+
+
+    <section class="form-card">
+
+        <div class="form-heading">
+
+            <div class="large-icon">🚀</div>
+
+            <h1>{{ page_title }}</h1>
+
+            <p>
+                Add your project details and showcase your technical skills.
+            </p>
+
+        </div>
+
+
+        <form method="POST" enctype="multipart/form-data">
+
+            {% csrf_token %}
+
+            {% if form.non_field_errors %}
+                <div class="error-box">
+                    {{ form.non_field_errors }}
+                </div>
+            {% endif %}
+
+
+            {% for field in form %}
+
+                <div class="form-group">
+
+                    <label for="{{ field.id_for_label }}">
+                        {{ field.label }}
+                    </label>
+
+                    {{ field }}
+
+                    {% if field.name == 'project_image' %}
+
+                        <small class="help-text">
+                            Upload JPG, JPEG or PNG. Maximum size: 5 MB.
+                        </small>
+
+                        {% if field.value %}
+                            <small class="help-text">
+                                Current image: {{ field.value }}
+                            </small>
+                        {% endif %}
+
+                    {% endif %}
+
+
+                    {% for error in field.errors %}
+                        <small class="error">
+                            {{ error }}
+                        </small>
+                    {% endfor %}
+
+                </div>
+
+            {% endfor %}
+
+
+            <button type="submit" class="primary-btn full-btn">
+                {{ button_text }} →
+            </button>
+
+        </form>
+
+    </section>
+
+</main>
+
+</body>
+</html>

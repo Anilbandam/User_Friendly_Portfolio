@@ -1,0 +1,49 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delete Certificate | Portfolio</title>
+    <link rel="stylesheet" href="{% static 'css/certificate.css' %}">
+</head>
+<body>
+
+<main class="delete-container">
+
+    <section class="delete-card">
+
+        <div class="delete-icon">⚠️</div>
+
+        <h1>Delete Certificate?</h1>
+
+        <p>
+            Are you sure you want to delete
+            <strong>{{ certificate.title }}</strong>?
+        </p>
+
+        <p class="warning-text">
+            This action cannot be undone.
+        </p>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <button type="submit" class="danger-btn">
+                Yes, Delete Certificate
+            </button>
+
+            <a href="{% url 'certificate_detail' certificate.pk %}"
+               class="cancel-btn">
+                Cancel
+            </a>
+
+        </form>
+
+    </section>
+
+</main>
+
+</body>
+</html>

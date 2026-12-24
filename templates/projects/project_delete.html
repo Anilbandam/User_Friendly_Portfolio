@@ -1,0 +1,54 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Delete Project | AP Portfolio</title>
+
+    <link rel="stylesheet" href="{% static 'css/projects.css' %}">
+</head>
+
+<body>
+
+<main class="delete-container">
+
+    <section class="delete-card">
+
+        <div class="delete-icon">⚠️</div>
+
+        <h1>Delete Project?</h1>
+
+        <p>
+            Are you sure you want to delete
+            <strong>{{ project.title }}</strong>?
+        </p>
+
+        <p class="warning-text">
+            This action cannot be undone.
+        </p>
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            <button type="submit" class="danger-btn">
+                Yes, Delete Project
+            </button>
+
+            <a href="{% url 'project_detail' project.pk %}"
+               class="cancel-btn">
+                Cancel
+            </a>
+
+        </form>
+
+    </section>
+
+</main>
+
+</body>
+</html>

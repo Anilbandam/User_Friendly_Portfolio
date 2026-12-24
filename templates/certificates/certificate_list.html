@@ -1,0 +1,119 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Certificates | Portfolio</title>
+    <link rel="stylesheet" href="{% static 'css/certificate.css' %}">
+</head>
+<body>
+
+<header class="topbar">
+    <a href="{% url 'dashboard' %}" class="brand">AP <span>Portfolio</span></a>
+
+    <nav>
+        <a href="{% url 'dashboard' %}">Dashboard</a>
+        <a href="{% url 'certificate_list' %}" class="active">Certificates</a>
+        <form method="POST" action="{% url 'logout' %}">
+            {% csrf_token %}
+            <button type="submit" class="logout-btn">Logout</button>
+        </form>
+    </nav>
+</header>
+
+<main class="container">
+
+    <section class="page-heading">
+        <div>
+            <span class="eyebrow">MY ACHIEVEMENTS</span>
+            <h1>My Certificates</h1>
+            <p>Manage and showcase your professional achievements.</p>
+        </div>
+
+        <a href="{% url 'certificate_upload' %}" class="primary-btn">
+            + Upload Certificate
+        </a>
+    </section>
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="success-message">{{ message }}</div>
+        {% endfor %}
+    {% endif %}
+
+    <div class="certificate-summary">
+        <div>
+            <span>Total Certificates</span>
+            <h2>{{ certificates|length }}</h2>
+        </div>
+        <div class="summary-icon">🏆</div>
+    </div>
+
+    {% if certificates %}
+
+        <section class="certificate-grid">
+
+            {% for certificate in certificates %}
+
+                <article class="certificate-card">
+
+                    <div class="certificate-icon">📜</div>
+
+                    <div class="certificate-info">
+                        <h2>{{ certificate.title }}</h2>
+
+                        <p class="issuer">
+                            {{ certificate.issuer }}
+                        </p>
+
+                        <p class="date">
+                            Issued: {{ certificate.issue_date|date:"d M Y" }}
+                        </p>
+
+                        {% if certificate.certificate_id %}
+                            <p class="date">
+                                ID: {{ certificate.certificate_id }}
+                            </p>
+                        {% endif %}
+                    </div>
+
+                    <div class="card-actions">
+                        <a href="{% url 'certificate_detail' certificate.pk %}">
+                            View
+                        </a>
+
+                        <a href="{% url 'certificate_edit' certificate.pk %}">
+                            Edit
+                        </a>
+
+                        <a href="{% url 'certificate_delete' certificate.pk %}"
+                           class="delete-link">
+                            Delete
+                        </a>
+                    </div>
+
+                </article>
+
+            {% endfor %}
+
+        </section>
+
+    {% else %}
+
+        <section class="empty-state">
+            <div class="empty-icon">🏆</div>
+            <h2>No Certificates Yet</h2>
+            <p>Start building your professional profile by uploading your first certificate.</p>
+            <a href="{% url 'certificate_upload' %}" class="primary-btn">
+                Upload Your First Certificate
+            </a>
+        </section>
+
+    {% endif %}
+
+</main>
+
+</body>
+</html>
